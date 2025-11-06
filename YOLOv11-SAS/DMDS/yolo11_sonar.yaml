@@ -1,0 +1,37 @@
+# Ultralytics YOLO 🚀, AGPL-3.0 license
+# COCO 2017 dataset https://cocodataset.org by Microsoft
+# Documentation: https://docs.ultralytics.com/datasets/detect/coco/
+# Example usage: yolo train data=coco.yaml
+# parent
+# ├── ultralytics
+# └── datasets
+#     └── coco  ← downloads here (20.1 GB)
+
+# Train/val/test sets as 1) dir: path/to/imgs, 2) file: path/to/imgs.txt, or 3) list: [path/to/imgs1, path/to/imgs2, ..]
+path: E:/Project/pythonProject/sonar_image/data/data_sonar # dataset root dir
+train: images/train # train images (relative to 'path') 118287 images
+val: images/val # val images (relative to 'path') 5000 images
+test:  # 20288 of 40670 images, submit to https://competitions.codalab.org/competitions/20794
+
+# Classes
+names:
+  0: ship
+  1: car
+  2: hand
+  3: person
+  4: airplane
+  5: fish
+  6: shelf
+
+class_weights: [1.0, 3.0, 1.0, 1.0, 1.0, 8.0, 1.0]
+
+# 2. 启用小目标专用数据增强
+augmentation:
+  mosaic: 1.0        # 启用Mosaic增强
+  mixup: 0.2         # 启用Mixup增强
+  copy_paste: 0.5    # 启用Copy-Paste增强（模拟密集目标）
+  hsv_h: 0.015       # 色调增强
+  hsv_s: 0.7         # 饱和度增强
+  hsv_v: 0.4         # 明度增强
+  degrees: 10.0      # 旋转增强
+  translate: 0.2     # 平移增强
